@@ -77,11 +77,11 @@ def print_honest_latency_breakdown(n: int = 4, f_mhz: float = 100.0, baud_rate: 
     fpga_core_gops = (fpga_core_ops / (fpga_core_compute_ns * 1e-9)) / 1e9
 
     # Communication Link Overhead (2 Mbaud UART)
-    # Command frame: 7 bytes header + 2*N*N bytes payload + 1 byte CRC = 40 bytes for N=4
+    # Command frame: 6 bytes header + 2*N*N bytes payload + 1 byte CRC = 39 bytes for N=4
     # Response frame: 8 bytes header + 4*N*N bytes payload + 1 byte CRC = 73 bytes for N=4
-    # Total roundtrip bytes = 113 bytes
+    # Total roundtrip bytes = 112 bytes
     # At 2,000,000 baud (10 bits per byte including start/stop): 5.0 us per byte
-    total_wire_bytes = (7 + 2 * n * n + 1) + (8 + 4 * n * n + 1)
+    total_wire_bytes = (6 + 2 * n * n + 1) + (8 + 4 * n * n + 1)
     wire_time_us = (total_wire_bytes * 10.0 / baud_rate) * 1e6
 
     # Estimated power comparison
@@ -111,7 +111,7 @@ def print_honest_latency_breakdown(n: int = 4, f_mhz: float = 100.0, baud_rate: 
     print(f"   - Energy Efficiency (Est.):      {cpu_gops_per_w:.2f} GOPS/Watt (@ {cpu_power_w:.1f} W)")
 
     print("\n3. COMMUNICATION LINK OVERHEAD (STREAMING MODE):")
-    print(f"   - Total Roundtrip Wire Bytes:    {total_wire_bytes} bytes (40B Host TX + 73B Board RX)")
+    print(f"   - Total Roundtrip Wire Bytes:    {total_wire_bytes} bytes (39B Host TX + 73B Board RX)")
     print(f"   - Wire Transfer Latency:         {wire_time_us:.1f} us ({wire_time_us/1000.0:.2f} ms)")
     print(f"   - Compute-to-Communication Ratio: {fpga_core_compute_ns / (wire_time_us * 1000.0) * 100:.3f}%")
 

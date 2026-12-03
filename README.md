@@ -183,6 +183,15 @@ Every injected fault was caught (6/6, 100% mutation coverage).
 
 ## Running It Yourself
 
+### Prerequisites & Dependencies
+* **FPGA Toolchain:** AMD/Xilinx Vivado 2023.1 (or later)
+* **Python:** Python 3.8+
+
+Install the required Python packages:
+```bash
+pip install -r requirements.txt
+```
+
 ### Quick Simulation Run
 To run the Vivado batch simulation directly on your machine:
 ```powershell
@@ -253,9 +262,23 @@ It auto-detects the FTDI COM port, resets the accumulator, streams test vectors 
 ├── vivado/
 │   ├── build_bitstream.tcl     # Batch synthesis and place-and-route
 │   ├── program_fpga.tcl        # Hardware manager flashing script
-│   └── run_sweep.tcl           # Out-of-context 18-point sweep script
-└── axio_tensor_pro_report.md   # Detailed engineering report
+│   ├── run_sweep.tcl           # Out-of-context 18-point sweep script
+│   └── run_gui_wave.tcl        # Automated waveform viewer script
+├── requirements.txt            # Python dependencies
+├── axio_tensor_pro_report.md   # Detailed engineering report (Markdown)
+├── M2026-103_Axio_Tensor_PRO_Final_DPR (1).pdf # Official IEEE DPR
+└── Axio_Tensor_PRO_Hardware_Demo.mp4 # 1-minute hardware demo video
 ```
+
+---
+
+## Team TECHTONICS (`VCT-2026-EM-0482`)
+
+* **Akshaya Sreleka P S** (Team Lead) — FPGA Architecture & Vivado Integration
+* **Ashwinkumar K** — SystemVerilog RTL Design & MAC/Skew Logic
+* **Dhamarai Kannan A** — Functional Verification, Self-Checking Testbenches & SVA
+* **Dharshan S** — Vivado Synthesis, Timing Closure & FPGA Implementation
+* **Dharshini V M** — Python/NumPy Reference Modeling, DSE Sweeps & Visualization
 
 ---
 

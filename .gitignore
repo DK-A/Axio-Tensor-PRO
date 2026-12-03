@@ -4,6 +4,7 @@ xsim.dir/
 *.log
 *.pb
 *.wdb
+*.str
 *.backup.jou
 *.backup.log
 
