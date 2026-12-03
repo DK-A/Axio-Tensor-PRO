@@ -1,4 +1,4 @@
-﻿# Tcl script to configure signals BEFORE running simulation
+# Tcl script to configure signals BEFORE running simulation
 # Log all signals in design hierarchy
 log_wave -r /tb_systolic_top/*
 

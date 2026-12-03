@@ -1,4 +1,4 @@
-﻿# Tcl script to open the waveform database and configure wave viewer
+# Tcl script to open the waveform database and configure wave viewer
 open_wave_database f:/HACKATHONS/Vconnect/tb_sim.wdb
 current_wave_config
 

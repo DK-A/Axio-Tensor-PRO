@@ -1,4 +1,4 @@
-﻿# ==============================================================================
+# ==============================================================================
 # Script: program_fpga.tcl
 # Project: Axio-Tensor PRO
 # Description: Connects to Hardware Manager, scans for JTAG targets, and programs

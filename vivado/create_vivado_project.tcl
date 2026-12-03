@@ -10,7 +10,7 @@
 if { $argc > 0 } {
     set target_part [lindex $argv 0]
 } else {
-    set target_part "xc7s25csga324-1"
+    set target_part "xc7s50csga324-1"
 }
 
 if { $argc > 1 } {

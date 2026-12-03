@@ -1,4 +1,4 @@
-﻿# ==============================================================================
+# ==============================================================================
 # Script: build_bitstream.tcl
 # Project: Axio-Tensor PRO
 # Description: Fully automated, non-project batch flow to synthesize, place,
