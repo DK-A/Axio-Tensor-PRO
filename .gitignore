@@ -13,6 +13,7 @@ xsim.dir/
 *.rpt
 vivado/build_output/
 vivado/sweep_output/
+vivado/axio_tensor_pro_proj/
 .Xil/
 
 # Python caches
