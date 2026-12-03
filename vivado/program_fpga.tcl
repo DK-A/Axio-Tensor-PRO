@@ -7,10 +7,11 @@
 #   vivado -mode batch -source vivado/program_fpga.tcl -tclargs <BITFILE>
 # ==============================================================================
 
+set script_dir [file dirname [file normalize [info script]]]
 if { $argc > 0 } {
     set bitfile [lindex $argv 0]
 } else {
-    set bitfile "./vivado/build_output/axio_tensor_top.bit"
+    set bitfile "$script_dir/build_output/axio_tensor_top.bit"
 }
 
 if { ![file exists $bitfile] } {
