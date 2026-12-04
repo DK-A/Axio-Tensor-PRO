@@ -30,14 +30,21 @@ def detect_fpga_port(specified_port=None):
     ports = lp.comports()
     if not ports:
         return None
-    # Look for Digilent / FTDI device
+    # Look for Digilent / FTDI USB-UART device (ignore Bluetooth virtual COM ports)
     for p in ports:
         desc = (p.description or "").lower()
         hwid = (p.hwid or "").lower()
+        if "bluetooth" in desc or "bthenum" in hwid:
+            continue
         if "ftdi" in desc or "digilent" in desc or "usb serial port" in desc or "0403:" in hwid:
             return p.device
-    # Fallback to first available port
-    return ports[0].device
+    # Fallback to first non-Bluetooth port
+    for p in ports:
+        desc = (p.description or "").lower()
+        hwid = (p.hwid or "").lower()
+        if "bluetooth" not in desc and "bthenum" not in hwid:
+            return p.device
+    return None
 
 class HardwareRunner:
     def __init__(self, port: str, baud: int = 2000000, timeout: float = 2.0, n: int = 4):
